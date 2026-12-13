@@ -107,7 +107,7 @@ footer p{margin:0 0 6px;color:#b9d3ca}
 .bar i{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-style:normal;font-weight:800;font-size:14px;color:#fff;height:100%}
 .bar i+i{border-left:2px solid var(--card)}
 .bar i small{font-weight:600;margin-right:4px;opacity:.9}
-.bar i.sh{text-shadow:0 0 3px rgba(0,0,0,.55),0 1px 1px rgba(0,0,0,.4)}
+.bar i.bsh{text-shadow:0 0 3px rgba(0,0,0,.55),0 1px 1px rgba(0,0,0,.4)}
 .sem{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .sem s{width:12px;height:12px;border-radius:50%;text-decoration:none}
 .sem em{font-style:normal;font-size:13px;color:var(--mute);margin-left:4px}
@@ -170,9 +170,11 @@ footer p{margin:0 0 6px;color:#b9d3ca}
 .hint{color:var(--mute);font-size:14px;margin:0 0 10px}
 fieldset{border:0;border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0 0}
 legend{font-weight:800;padding:0 8px 0 0}.req{font-size:12px;background:var(--acc);color:#3a2a00;border-radius:999px;padding:1px 8px;margin-left:4px}
-.dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dr.oth{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin-bottom:8px}
+.dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dr label{min-width:0}.dr.oth{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin-bottom:8px}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 input[type=date],select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=date]{box-sizing:border-box;min-width:0;max-width:100%}
+@supports(-webkit-touch-callout:none){input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:42px}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
 .lk{background:none;border:0;color:var(--main);font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;padding:0}
 .x{background:none;border:1px solid var(--line);border-radius:10px;color:var(--mute);font:inherit;font-size:14px;min-height:40px;padding:0 12px;cursor:pointer}.x:hover{color:#c9404f;border-color:#c9404f}
@@ -199,7 +201,7 @@ td small{display:block;font-size:12px;color:var(--mute);margin-top:4px}td.c{text
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tools .sv{margin:0 0 0 auto}
 .msg{min-height:0;font-weight:700;font-size:15px;border-radius:12px;padding:0 14px;max-height:0;overflow:hidden;transition:max-height .2s}
 .msg.on{max-height:120px;padding:10px 14px;background:var(--tint);color:var(--main)}.msg.bad{background:#C9404F18;color:#b02f3e}
-.pt{min-width:900px}.pt td:nth-child(3){min-width:150px}.pt td:nth-child(5){min-width:260px}
+.pt{min-width:900px}.pt td:nth-child(3){min-width:170px}.pt td:nth-child(5){min-width:260px}
 .pt tr.vac td{background:color-mix(in srgb,var(--sub) 18%,transparent)}.pt tr.bad td{background:#C9404F12}
 .at{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;color:color-mix(in srgb,var(--c) 62%,#000);background:color-mix(in srgb,var(--c) 15%,transparent);white-space:nowrap}
 .self{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:0 6px;background:var(--acc);color:#3a2a00}
@@ -524,13 +526,13 @@ const areaIcon=a=>`<span class="ic" style="background:${a.color}22;color:${a.col
 const chips=()=>`<div class="chips">${AREAS.map(a=>`<span class="chip">${areaIcon(a)}${a.name}</span>`).join('')}</div>`;
 
 /* ===== 홈 ===== */
-const inkOn=c=>{const L=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};const l=L(c),cw=1.05/(l+.05),cd=(l+.05)/(L('#14231D')+.05);return cd>=4.5?'color:#14231D':cw>=4.5?'':'" class="sh'};
+const inkOn=c=>{const L=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};const l=L(c),cw=1.05/(l+.05),cd=(l+.05)/(L('#14231D')+.05);return cd>=4.5?'color:#14231D':cw>=4.5?'':'" class="bsh'};
 function StandardBoard(){
   const max=Math.max(...AREAS.map(a=>a.units));
   const semTotal=AREAS.reduce((s,a)=>s+a.sem,0);
   const rows=AREAS.map(a=>{
     const parts=a.sub
-      ? a.sub.map((s,i)=>`<i style="width:${s.units/max*100}%;background:${a.color};${i?'opacity:.72':''}${i&&!inkOn(a.color)?'" class="sh':inkOn(a.color)}"><small>${s.name}</small>${s.units}</i>`).join('')
+      ? a.sub.map((s,i)=>`<i style="width:${s.units/max*100}%;background:${a.color};${i?'opacity:.72':''}${i&&!inkOn(a.color)?'" class="bsh':inkOn(a.color)}"><small>${s.name}</small>${s.units}</i>`).join('')
       : `<i style="width:${a.units/max*100}%;background:${a.color};${inkOn(a.color)}">${a.units}</i>`;
     const dots=Array.from({length:3},(_,i)=>`<s style="background:${i<a.sem?a.color:'var(--line)'}"></s>`).join('');
     return `<div class="row"><div class="an">${clayIcon(a.id)}<span>${a.name}</span></div>
